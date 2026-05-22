@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  mysql-clima:
+    image: mysql:8.0
+    container_name: mysql-clima
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: clima_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_clima_data:/var/lib/mysql
+
+volumes:
+  mysql_clima_data:
